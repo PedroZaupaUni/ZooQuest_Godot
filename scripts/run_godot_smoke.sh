@@ -106,7 +106,7 @@ run_scene_test \
   "res://tests/question_shuffle_test.tscn" \
   "ZOOQUEST_QUESTION_SHUFFLE_TEST=PASS" \
   "ZOOQUEST_QUESTION_SHUFFLE_TEARDOWN=PASS" \
-  20 \
+  30 \
   "shuffle"
 
 echo "ZOOQUEST_LOCAL_GODOT_TESTS=PASS"

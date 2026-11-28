@@ -33,7 +33,7 @@ func get_questions(phase_id: String) -> Array:
         shuffle_options(question)
     return questions
 
-func shuffle_options(question: Dictionary) -> void:
+func shuffle_options(question: Dictionary, move_correct_answer: bool = false) -> void:
     var options: Array = question.get("options", [])
     if options.size() <= 1:
         return
@@ -43,6 +43,12 @@ func shuffle_options(question: Dictionary) -> void:
         return
     var order: Array = range(options.size())
     order.shuffle()
+    # Em uma nova tentativa, a resposta correta deve mudar de posição.
+    if move_correct_answer and order[correct_index] == correct_index:
+        var other_pos := (correct_index + randi_range(1, options.size() - 1)) % options.size()
+        var displaced: int = order[other_pos]
+        order[other_pos] = correct_index
+        order[correct_index] = displaced
     var shuffled_options: Array = []
     var new_correct_index := 0
     for new_pos in range(order.size()):

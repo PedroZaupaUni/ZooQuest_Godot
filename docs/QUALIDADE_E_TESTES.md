@@ -33,7 +33,7 @@ O runner executa quatro cenários:
 1. **Smoke test**: carrega autoloads, scripts e cenas principais e valida o teardown.
 2. **Fluxo completo**: percorre menu, narrativa, transformações, três mini-games, encerramento, replay e retorno ao menu.
 3. **Inicialização da Main**: garante que a cena principal inicia no estado esperado e encerra sem resíduos.
-4. **Embaralhamento de alternativas**: executa repetidamente o shuffle e confirma que o conjunto de opções e a resposta correta permanecem consistentes.
+4. **Embaralhamento de alternativas**: confirma a preservação das opções e da resposta correta, testa a mudança de posição após erro nos três mini-games e verifica o layout do menu e do HUD.
 
 Os logs falham quando o Godot reporta erro de script, chamada inválida, erro de parser, vazamento de `ObjectDB` ou recurso ainda em uso.
 

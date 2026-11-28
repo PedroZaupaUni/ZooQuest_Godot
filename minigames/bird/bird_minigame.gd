@@ -48,7 +48,7 @@ func _draw() -> void:
 func _build_world() -> void:
     hud = HUDScene.instantiate()
     add_child(hud)
-    hud.configure("Fase 2 - Passaro Logico", "↑/↓ ou W/S mudam a passagem | mova o mouse para escolher | 1, 2 e 3 escolhem diretamente")
+    hud.configure("Fase 2 - Pássaro Lógico", "↑/↓, W/S ou mouse: mudar de faixa | 1, 2 e 3: escolher faixa")
     hud.menu_requested.connect(_on_menu_requested)
 
     bird = BirdPlayer.new()
@@ -143,13 +143,14 @@ func _submit_answer(index: int) -> void:
     else:
         GameState.register_wrong()
         AudioManager.play_sfx("wrong")
-        hud.show_feedback("Colisao! " + str(question["explanation"]), false)
+        hud.show_feedback("Colisão! " + str(question["explanation"]), false)
         await bird.play_collision()
         if not is_inside_tree():
             return
         await get_tree().create_timer(1.25).timeout
         if not is_inside_tree():
             return
+        QuestionBank.shuffle_options(question, true)
         _present_question()
 
 func _on_menu_requested() -> void:

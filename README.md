@@ -12,7 +12,7 @@ O projeto é acadêmico, funciona localmente e não depende de API, banco de dad
 - três mini-games: Sapo Matemático, Pássaro Lógico e Minhoca das Escolhas;
 - nove desafios educativos, três por fase;
 - pontuação de 10 pontos por acerto, com máximo de 90 pontos;
-- feedback de acerto e erro, com nova tentativa após resposta incorreta;
+- feedback de acerto e erro, com nova tentativa e redistribuição das alternativas após resposta incorreta;
 - retorno à forma humana entre as fases;
 - controles por teclado e interações por mouse nas mecânicas compatíveis;
 - tela final com pontuação, reinício da jornada e retorno ao menu;
@@ -91,6 +91,7 @@ A integração contínua executa automaticamente:
 - smoke test;
 - regressão do fluxo completo;
 - teste de inicialização da cena principal;
+- regressão de embaralhamento após erro e layout da interface;
 - auditoria de erros e vazamentos reportados pelo motor.
 
 Detalhes: [Qualidade e testes](docs/QUALIDADE_E_TESTES.md).
@@ -101,8 +102,8 @@ O fluxo de contribuição é:
 
 ```text
 feature/* | fix/* | chore/* | docs/* | test/* | hotfix/*
-                         -> develop
-                         -> main
+						 -> develop
+						 -> main
 ```
 
 As regras para branches, Pull Requests e validação estão em [CONTRIBUTING.md](CONTRIBUTING.md).

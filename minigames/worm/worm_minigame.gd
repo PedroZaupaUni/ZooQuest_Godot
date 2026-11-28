@@ -39,7 +39,7 @@ func _draw() -> void:
 func _build_world() -> void:
     hud = HUDScene.instantiate()
     add_child(hud)
-    hud.configure("Fase 3 - Minhoca das Escolhas", "Setas ou WASD movimentam | mova o mouse para andar | Encoste ou clique na fruta correta | 1, 2 e 3 selecionam")
+    hud.configure("Fase 3 - Minhoca das Escolhas", "Setas, WASD ou mouse: mover | Encoste ou clique na fruta | 1, 2 e 3: responder")
     hud.menu_requested.connect(_on_menu_requested)
 
     player = WormPlayer.new()
@@ -109,10 +109,11 @@ func _submit_answer(index: int) -> void:
     else:
         GameState.register_wrong()
         AudioManager.play_sfx("wrong")
-        hud.show_feedback("Essa escolha tem consequencias. " + str(question["explanation"]), false)
+        hud.show_feedback("Essa escolha tem consequências. " + str(question["explanation"]), false)
         await get_tree().create_timer(1.55).timeout
         if not is_inside_tree():
             return
+        QuestionBank.shuffle_options(question, true)
         _present_question()
 
 func _on_menu_requested() -> void:

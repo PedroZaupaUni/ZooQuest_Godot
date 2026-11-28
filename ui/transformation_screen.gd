@@ -8,7 +8,7 @@ const Portrait := preload("res://ui/character_portrait.gd")
 
 var from_form: String = "human"
 var to_form: String = "frog"
-var screen_title: String = "Transformacao"
+var screen_title: String = "Transformação"
 var screen_text: String = ""
 var elapsed: float = 0.0
 

@@ -4,20 +4,20 @@
       "id": "FROG_MATH_001",
       "category": "matematica",
       "difficulty": 1,
-      "question": "Quanto e 4 + 3?",
+      "question": "Quanto é 4 + 3?",
       "options": [
         "6",
         "7",
         "8"
       ],
       "correct_index": 1,
-      "explanation": "4 + 3 e igual a 7."
+      "explanation": "4 + 3 é igual a 7."
     },
     {
       "id": "FROG_MATH_002",
       "category": "matematica",
       "difficulty": 1,
-      "question": "Quanto e 9 - 5?",
+      "question": "Quanto é 9 - 5?",
       "options": [
         "4",
         "5",
@@ -30,7 +30,7 @@
       "id": "FROG_MATH_003",
       "category": "matematica",
       "difficulty": 2,
-      "question": "Quanto e 3 x 2?",
+      "question": "Quanto é 3 x 2?",
       "options": [
         "7",
         "5",
@@ -45,40 +45,40 @@
       "id": "BIRD_LOGIC_001",
       "category": "raciocinio_logico",
       "difficulty": 1,
-      "question": "Complete a sequencia: 2, 4, 6, ...",
+      "question": "Complete a sequência: 2, 4, 6, ...",
       "options": [
         "7",
         "8",
         "9"
       ],
       "correct_index": 1,
-      "explanation": "A sequencia aumenta de 2 em 2; o proximo numero e 8."
+      "explanation": "A sequência aumenta de 2 em 2; o próximo número é 8."
     },
     {
       "id": "BIRD_LOGIC_002",
       "category": "raciocinio_logico",
       "difficulty": 1,
-      "question": "Qual forma nao possui lados?",
+      "question": "Qual forma não possui lados?",
       "options": [
-        "Triangulo",
-        "Circulo",
+        "Triângulo",
+        "Círculo",
         "Quadrado"
       ],
       "correct_index": 1,
-      "explanation": "O circulo nao possui lados retos."
+      "explanation": "O círculo não possui lados retos."
     },
     {
       "id": "BIRD_LOGIC_003",
       "category": "raciocinio_logico",
       "difficulty": 2,
-      "question": "Complete a sequencia: 10, 8, 6, ...",
+      "question": "Complete a sequência: 10, 8, 6, ...",
       "options": [
         "5",
         "4",
         "3"
       ],
       "correct_index": 1,
-      "explanation": "A sequencia diminui de 2 em 2; o proximo numero e 4."
+      "explanation": "A sequência diminui de 2 em 2; o próximo número é 4."
     }
   ],
   "worm": [
@@ -86,7 +86,7 @@
       "id": "WORM_ETHICS_001",
       "category": "comportamento",
       "difficulty": 1,
-      "question": "O que fazer com um lixo encontrado no zoologico?",
+      "question": "O que fazer com um lixo encontrado no zoológico?",
       "options": [
         "Ignorar",
         "Colocar no lixo",
@@ -99,20 +99,20 @@
       "id": "WORM_ETHICS_002",
       "category": "comportamento",
       "difficulty": 1,
-      "question": "Ao receber uma orientacao do guia, o correto e...",
+      "question": "Ao receber uma orientação do guia, o correto é...",
       "options": [
-        "Seguir a orientacao",
+        "Seguir a orientação",
         "Correr sozinho",
         "Entrar no recinto"
       ],
       "correct_index": 0,
-      "explanation": "Seguir a orientacao protege voce, o grupo e os animais."
+      "explanation": "Seguir a orientação protege você, o grupo e os animais."
     },
     {
       "id": "WORM_MATH_003",
       "category": "interpretacao",
       "difficulty": 2,
-      "question": "Ha 2 cestos com 3 frutas em cada. Quantas frutas ha?",
+      "question": "Há 2 cestos com 3 frutas em cada. Quantas frutas há?",
       "options": [
         "5",
         "6",

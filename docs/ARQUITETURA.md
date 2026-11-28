@@ -62,7 +62,7 @@ carregar pergunta
     -> receber escolha
     -> validar resposta
        -> correta: registrar pontos e avançar
-       -> incorreta: registrar tentativa, explicar e repetir
+       -> incorreta: registrar tentativa, explicar, embaralhar novamente e repetir
 ```
 
 ## Segurança de lifecycle

@@ -184,3 +184,14 @@ jobs:
             exit 1
           }
           ./scripts/check_godot_logs.sh godot-main.log godot-main.stdout
+
+      - name: Question retry and UI layout regression
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          timeout 30s "$GODOT" --headless --verbose --path . \
+            res://tests/question_shuffle_test.tscn --log-file godot-shuffle.log \
+            2>&1 | tee godot-shuffle.stdout
+          grep -q 'ZOOQUEST_QUESTION_SHUFFLE_TEST=PASS' godot-shuffle.stdout
+          grep -q 'ZOOQUEST_QUESTION_SHUFFLE_TEARDOWN=PASS' godot-shuffle.stdout
+          ./scripts/check_godot_logs.sh godot-shuffle.log godot-shuffle.stdout

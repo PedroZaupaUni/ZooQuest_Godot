@@ -42,7 +42,7 @@ func _build_interface() -> void:
     subtitle.size = Vector2(780, 50)
     add_child(subtitle)
 
-    var tagline := UI.make_label("Matematica, lógica e boas escolhas de forma eficiente e divertida", 22, Color(0.10, 0.28, 0.22))
+    var tagline := UI.make_label("Matemática, lógica e boas escolhas de forma divertida", 22, Color(0.10, 0.28, 0.22))
     tagline.position = Vector2(250, 198)
     tagline.size = Vector2(780, 58)
     add_child(tagline)
@@ -83,31 +83,36 @@ func _show_instructions() -> void:
     if instructions_panel != null and is_instance_valid(instructions_panel):
         return
     instructions_panel = Panel.new()
-    instructions_panel.position = Vector2(250, 120)
-    instructions_panel.size = Vector2(780, 500)
-    instructions_panel.add_theme_stylebox_override("panel", UI.make_panel_style(Color(0.04, 0.14, 0.12, 0.97), Color(0.97, 0.82, 0.30), 24, 4))
+    instructions_panel.position = Vector2(190, 80)
+    instructions_panel.size = Vector2(900, 560)
+    instructions_panel.add_theme_stylebox_override("panel", UI.make_panel_style(Color(0.04, 0.14, 0.12), Color(0.97, 0.82, 0.30), 24, 4))
     add_child(instructions_panel)
 
     var heading := UI.make_label("Como jogar", 38, Color(1.0, 0.87, 0.35))
-    heading.position = Vector2(60, 28)
-    heading.size = Vector2(660, 54)
+    heading.position = Vector2(50, 28)
+    heading.size = Vector2(800, 54)
     instructions_panel.add_child(heading)
 
     var body := UI.make_label(
-        "Sapo: use esquerda/direita para escolher uma vitoria-regia e ESPACO para pular.\n\n" +
-        "Passaro: use cima/baixo ou mova o mouse para escolher uma passagem antes de chegar ao obstaculo.\n\n" +
-        "Minhoca: use as setas/WASD ou mova o mouse e encoste na fruta-resposta correta.\n\n" +
-        "Em todas as fases, as teclas 1, 2 e 3 tambem selecionam alternativas.",
+        "Sapo: use as setas ←/→ ou A/D para escolher e Espaço para pular.\n" +
+        "Você também pode clicar na vitória-régia.\n\n" +
+        "Pássaro: use as setas ↑/↓, W/S ou o mouse para escolher a passagem.\n\n" +
+        "Minhoca: use as setas, WASD ou o mouse para se mover.\n" +
+        "Encoste ou clique na fruta para responder.\n\n" +
+        "Em todas as fases, 1, 2 e 3 escolhem alternativas.",
         22,
         Color.WHITE
     )
-    body.position = Vector2(70, 90)
-    body.size = Vector2(640, 300)
+    body.name = "InstructionsBody"
+    body.position = Vector2(50, 102)
+    body.size = Vector2(800, 350)
     body.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+    body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
     instructions_panel.add_child(body)
 
     var close_button := UI.make_button("ENTENDI", Vector2(220, 55), Color(0.12, 0.51, 0.31))
-    close_button.position = Vector2(280, 408)
+    close_button.name = "InstructionsCloseButton"
+    close_button.position = Vector2(340, 475)
     close_button.pressed.connect(_close_instructions)
     instructions_panel.add_child(close_button)
     close_button.grab_focus()

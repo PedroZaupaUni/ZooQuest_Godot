@@ -13,7 +13,7 @@ Funcionalidades disponíveis:
 - Sapo Matemático com seleção e salto para vitórias-régias;
 - Pássaro Lógico com escolha entre faixas e interação por mouse;
 - Minhoca das Escolhas com movimento livre, colisão e seleção por mouse;
-- alternativas embaralhadas no início de cada fase, mantendo a associação correta da resposta;
+- alternativas embaralhadas no início de cada fase e após cada erro, garantindo a mudança de posição da resposta correta na nova tentativa;
 - feedback imediato de acerto e erro;
 - explicação após tentativa incorreta;
 - pontuação global e contagem de resultados;

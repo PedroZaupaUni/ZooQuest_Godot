@@ -31,15 +31,17 @@ func _build_interface() -> void:
 	top_panel.add_theme_stylebox_override("panel", UI.make_panel_style(Color(0.035, 0.13, 0.12, 0.94), Color(0.96, 0.80, 0.28), 20, 3))
 	root.add_child(top_panel)
 
-	phase_label = UI.make_label("Fase", 22, Color(0.98, 0.84, 0.34))
-	phase_label.position = Vector2(28, 12)
-	phase_label.size = Vector2(280, 36)
+	phase_label = UI.make_label("Fase", 18, Color(0.98, 0.84, 0.34))
+	phase_label.position = Vector2(28, 8)
+	phase_label.size = Vector2(250, 60)
 	phase_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	phase_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	phase_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	top_panel.add_child(phase_label)
 
 	progress_label = UI.make_label("Desafio 1/3", 18, Color(0.82, 0.95, 0.90))
-	progress_label.position = Vector2(28, 52)
-	progress_label.size = Vector2(250, 32)
+	progress_label.position = Vector2(28, 70)
+	progress_label.size = Vector2(250, 28)
 	progress_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	top_panel.add_child(progress_label)
 
@@ -49,9 +51,9 @@ func _build_interface() -> void:
 	score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	top_panel.add_child(score_label)
 
-	question_label = UI.make_label("Pergunta", 27, Color.WHITE)
-	question_label.position = Vector2(295, 18)
-	question_label.size = Vector2(650, 90)
+	question_label = UI.make_label("Pergunta", 25, Color.WHITE)
+	question_label.position = Vector2(295, 8)
+	question_label.size = Vector2(610, 86)
 	top_panel.add_child(question_label)
 
 	var menu_button := UI.make_button("MENU", Vector2(105, 48), Color(0.28, 0.38, 0.44))
@@ -61,24 +63,25 @@ func _build_interface() -> void:
 	top_panel.add_child(menu_button)
 
 	instructions_label = UI.make_label("", 18, Color.WHITE)
-	instructions_label.position = Vector2(205, 657)
-	instructions_label.size = Vector2(870, 38)
-	root.add_child(instructions_label)
+	instructions_label.position = Vector2(28, 99)
+	instructions_label.size = Vector2(1184, 25)
+	instructions_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top_panel.add_child(instructions_label)
 
 	feedback_panel = Panel.new()
-	feedback_panel.position = Vector2(330, 154)
-	feedback_panel.size = Vector2(620, 74)
+	feedback_panel.position = Vector2(190, 154)
+	feedback_panel.size = Vector2(900, 78)
 	feedback_panel.visible = false
 	feedback_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(feedback_panel)
 
-	feedback_label = UI.make_label("", 23, Color.WHITE)
+	feedback_label = UI.make_label("", 21, Color.WHITE)
 	feedback_label.position = Vector2(20, 8)
-	feedback_label.size = Vector2(580, 58)
+	feedback_label.size = Vector2(860, 62)
 	feedback_panel.add_child(feedback_label)
 
 func configure(phase_name: String, instructions: String) -> void:
-	phase_label.text = phase_name
+	phase_label.text = phase_name.replace(" - ", "\n")
 	instructions_label.text = instructions
 
 func set_question(question: String, current: int, total: int) -> void:

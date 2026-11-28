@@ -21,7 +21,7 @@ func _draw() -> void:
         draw_circle(Vector2(x, y), 3.0 + float(i % 4), colors[i % colors.size()])
 
 func _build_interface() -> void:
-    var heading := UI.make_label("JORNADA CONCLUIDA!", 52, Color(1.0, 0.87, 0.35))
+    var heading := UI.make_label("JORNADA CONCLUÍDA!", 52, Color(1.0, 0.87, 0.35))
     heading.position = Vector2(180, 40)
     heading.size = Vector2(920, 72)
     add_child(heading)
@@ -38,7 +38,7 @@ func _build_interface() -> void:
     panel.add_theme_stylebox_override("panel", UI.make_panel_style(Color(1, 1, 1, 0.96), Color(1.0, 0.78, 0.20), 26, 5))
     add_child(panel)
 
-    var lesson := UI.make_label("Aprender tambem e observar, tentar novamente e compreender as consequencias das escolhas.", 24, Color(0.09, 0.24, 0.18))
+    var lesson := UI.make_label("Aprender também é observar, tentar novamente e compreender as consequências das escolhas.", 24, Color(0.09, 0.24, 0.18))
     lesson.position = Vector2(45, 28)
     lesson.size = Vector2(670, 100)
     panel.add_child(lesson)
@@ -49,7 +49,7 @@ func _build_interface() -> void:
     stars_label.size = Vector2(540, 66)
     panel.add_child(stars_label)
 
-    var score_label := UI.make_label("Pontuacao: %d de 90" % GameState.score, 34, Color(0.12, 0.48, 0.30))
+    var score_label := UI.make_label("Pontuação: %d de 90" % GameState.score, 34, Color(0.12, 0.48, 0.30))
     score_label.position = Vector2(80, 194)
     score_label.size = Vector2(600, 55)
     panel.add_child(score_label)
@@ -84,10 +84,10 @@ func _star_text() -> String:
 
 func _performance_message() -> String:
     if GameState.wrong_answers == 0:
-        return "Excelente! Voce concluiu todos os desafios sem respostas incorretas."
+        return "Excelente! Você concluiu todos os desafios sem respostas incorretas."
     if GameState.wrong_answers <= 4:
-        return "Muito bem! Os erros fizeram parte do aprendizado e voce continuou tentando."
-    return "Parabens pela persistencia! Jogue novamente para praticar e melhorar sua pontuacao."
+        return "Muito bem! Os erros fizeram parte do aprendizado e você continuou tentando."
+    return "Parabéns pela persistência! Jogue novamente para praticar e melhorar sua pontuação."
 
 func _on_replay_pressed() -> void:
     replay_requested.emit()

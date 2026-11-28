@@ -38,7 +38,7 @@ func _draw() -> void:
 func _build_world() -> void:
     hud = HUDScene.instantiate()
     add_child(hud)
-    hud.configure("Fase 1 - Sapo Matematico", "←/→ ou A/D escolhem | ESPACO pula | 1, 2 e 3 selecionam diretamente")
+    hud.configure("Fase 1 - Sapo Matemático", "←/→ ou A/D: escolher | Espaço: pular | Clique na vitória-régia | 1, 2 e 3: responder")
     hud.menu_requested.connect(_on_menu_requested)
 
     player = FrogPlayer.new()
@@ -133,6 +133,7 @@ func _submit_answer(index: int) -> void:
         await get_tree().create_timer(1.50).timeout
         if not is_inside_tree():
             return
+        QuestionBank.shuffle_options(question, true)
         _present_question()
 
 func _on_menu_requested() -> void:

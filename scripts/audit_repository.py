@@ -108,6 +108,7 @@ check("validate_branch_policy.sh" in workflow, "CI não executa política de bra
 check("smoke_test.tscn" in workflow, "CI não executa smoke")
 check("flow_transition_test.tscn" in workflow, "CI não executa fluxo completo")
 check("main_startup_test.tscn" in workflow, "CI não executa startup da Main")
+check("question_shuffle_test.tscn" in workflow, "CI não executa regressão de embaralhamento e interface")
 check("check_godot_logs.sh" in workflow, "CI não audita logs Godot")
 check("--verbose" in workflow, "CI Godot sem modo verbose")
 check("GODOT_SHA256" in workflow and "sha256sum -c" in workflow, "CI não valida SHA-256 do Godot")
